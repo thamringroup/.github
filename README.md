@@ -1,6 +1,6 @@
 # Thamrin Group
 
-**🌐 Language / Bahasa:** [English](#) | [Bahasa Indonesia](README.id.md)
+**🌐 Language / Bahasa:** [English](README.md) | [Bahasa Indonesia](README.id.md)
 
 > **📢 Important Notice:** Moving forward, all development activities will be conducted on our self-hosted Forgejo instance at [https://forgejo.thamrin.app](https://forgejo.thamrin.app). This GitHub organization will be maintained for archival purposes and external collaboration, but active development, issue tracking, and project management will take place on our Forgejo platform.
 
