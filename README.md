@@ -4,43 +4,55 @@
 
 ## About Thamrin Group
 
-Thamrin Group is a technology-focused organization dedicated to building innovative software solutions and fostering open-source development. We believe in the power of self-hosted infrastructure and community-driven projects that prioritize privacy, transparency, and developer autonomy.
+Thamrin Group is a leading conglomerate based in South Sumatra and Bengkulu, Indonesia. The group comprises 8 business units that operate across diverse sectors, establishing itself as a trusted and reputable entity in the region.
 
-### Our Mission
+### Vision
 
-We strive to create high-quality software that empowers users and developers alike. By maintaining control over our development infrastructure through self-hosted solutions like Forgejo, we ensure that our projects remain independent, secure, and aligned with our values of open collaboration.
+To grow and provide meaning to the community through the strength of our human resources, service, and business development by building a trusted company with a good reputation.
 
-### Our Values
+### Mission
 
-- **Open Source First**: We believe in the principles of open-source software and contribute to the broader developer community.
-- **Self-Hosted Infrastructure**: We maintain control over our development tools and data through self-hosted solutions.
-- **Privacy & Security**: We prioritize the privacy and security of our users and contributors.
-- **Community Collaboration**: We foster an inclusive environment where developers can collaborate, learn, and grow together.
-- **Innovation**: We continuously explore new technologies and approaches to solve complex problems.
+Our mission is defined by four clear goals:
 
-### Technology & Tools
+1. **Serve 31.8 million customers** by the year 2027
+2. **Develop successful leaders** within the organization
+3. **Manage administrative processes** to be "simple & excellent"
+4. **Support continuous improvement** across all business units
 
-Our primary development platform is [Forgejo](https://forgejo.org/), a self-hosted lightweight software forge. Forgejo provides us with:
+### Industries & Business Focus
+
+Thamrin Group operates in six key industries:
+
+- **Automotive**: Vehicle sales and services
+- **Retail**: Consumer goods and retail operations
+- **Real Estate / Property**: Property development and management
+- **Hospitality (Hotel)**: Hotel and accommodation services
+- **Banking**: Financial services and banking
+- **Food & Beverage**: Restaurant and F&B operations
+
+### Core Values (TRUST)
+
+- **T**eamwork: Collaborating effectively to achieve common goals
+- **R**esponsibility (Integrity): Acting with honesty and strong moral principles
+- **U**nderstanding (Customer Focus): Putting customers at the center of everything we do
+- **S**haring (Communication): Open and transparent communication
+- **T**ransformation (Continuous Improvement): Constantly evolving and improving
+
+### Technology & Development
+
+Our development activities utilize [Forgejo](https://forgejo.org/), a self-hosted lightweight software forge, for managing our technology projects and digital initiatives. This platform provides us with:
 
 - Complete control over our development infrastructure
-- Git repository hosting
+- Git repository hosting for our projects
 - Issue tracking and project management
-- CI/CD pipelines
-- Package registry
-- Enhanced privacy and security
+- CI/CD pipelines for efficient deployment
+- Enhanced security and privacy for our operations
 
-### Get Involved
+### Contact & Information
 
-We welcome contributors who share our vision of open, independent software development. To get started:
+For more information about Thamrin Group and our business operations, please visit our corporate website at [https://thamrin.co.id](https://thamrin.co.id).
 
-1. Visit our Forgejo instance at [https://forgejo.thamrin.app](https://forgejo.thamrin.app)
-2. Explore our projects and documentation
-3. Join our community discussions
-4. Submit issues, pull requests, or feature suggestions
-
-### Contact
-
-For inquiries, collaborations, or support, please reach out through our Forgejo instance where our team actively monitors discussions and issues.
+For development-related inquiries and contributions, please visit our Forgejo instance at [https://forgejo.thamrin.app](https://forgejo.thamrin.app).
 
 ---
 
