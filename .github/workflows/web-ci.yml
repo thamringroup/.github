@@ -1,0 +1,140 @@
+# Reusable Web CI workflow: install, typecheck, lint, test, build, and optional Docker build.
+# Call from a repo workflow via:
+#   uses: thamringroup/.github/.github/workflows/web-ci.yml@main
+name: Web CI
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: "Node.js version override (if empty, uses node-version-file when present, otherwise 24)"
+        type: string
+        required: false
+        default: ""
+      node-version-file:
+        description: "Path to Node.js version file relative to working-directory"
+        type: string
+        required: false
+        default: ".node-version"
+      pnpm-version:
+        description: "pnpm version override (if empty, reads packageManager from package.json)"
+        type: string
+        required: false
+        default: ""
+      working-directory:
+        description: "Working directory for pnpm commands"
+        type: string
+        required: false
+        default: "."
+      run-typecheck:
+        description: "Run pnpm typecheck"
+        type: boolean
+        required: false
+        default: true
+      run-lint:
+        description: "Run pnpm lint"
+        type: boolean
+        required: false
+        default: true
+      run-test:
+        description: "Run pnpm test"
+        type: boolean
+        required: false
+        default: true
+      run-build:
+        description: "Run pnpm build"
+        type: boolean
+        required: false
+        default: true
+      run-docker:
+        description: "Run Docker image build verification job"
+        type: boolean
+        required: false
+        default: true
+      docker-context:
+        description: "Docker build context path"
+        type: string
+        required: false
+        default: "."
+      dockerfile:
+        description: "Path to Dockerfile"
+        type: string
+        required: false
+        default: "Dockerfile"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Typecheck, lint, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: ${{ inputs.pnpm-version }}
+          package_json_file: ${{ inputs.working-directory }}/package.json
+
+      - name: Resolve Node.js version
+        id: node-version
+        shell: bash
+        env:
+          INPUT_NODE_VERSION: ${{ inputs.node-version }}
+          INPUT_NODE_VERSION_FILE: ${{ inputs.node-version-file }}
+          WORKING_DIR: ${{ inputs.working-directory }}
+        run: |
+          WORKING_DIR="${WORKING_DIR%/}"
+          if [ -n "$INPUT_NODE_VERSION" ]; then
+            echo "version=$INPUT_NODE_VERSION" >> "$GITHUB_OUTPUT"
+          elif [ -f "$INPUT_NODE_VERSION_FILE" ]; then
+            echo "file=$WORKING_DIR/$INPUT_NODE_VERSION_FILE" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=24" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ steps.node-version.outputs.version }}
+          node-version-file: ${{ steps.node-version.outputs.file }}
+          cache: pnpm
+          cache-dependency-path: ${{ inputs.working-directory }}/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        if: ${{ inputs.run-typecheck }}
+        run: pnpm typecheck
+
+      - name: Lint
+        if: ${{ inputs.run-lint }}
+        run: pnpm lint
+
+      - name: Test
+        if: ${{ inputs.run-test }}
+        run: pnpm test
+
+      - name: Build
+        if: ${{ inputs.run-build }}
+        run: pnpm build
+
+  docker:
+    name: Docker build
+    if: ${{ inputs.run-docker }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build image
+        env:
+          DOCKER_BUILDKIT: "1"
+          DOCKERFILE: ${{ inputs.dockerfile }}
+          DOCKER_CONTEXT: ${{ inputs.docker-context }}
+        run: docker build --file "$DOCKERFILE" --tag app:ci "$DOCKER_CONTEXT"

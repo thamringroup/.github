@@ -1,0 +1,78 @@
+name: New Web App Proposal (Usulan Aplikasi Web Baru)
+description: Propose a new web application or dashboard with business justification and standard stack/CI readiness. / Ajukan aplikasi web atau dashboard baru dengan justifikasi bisnis dan kesiapan standar teknologi/CI.
+title: "[New App]: "
+labels:
+  - enhancement
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Before Requesting a New Repository / Sebelum Mengajukan Repositori Baru
+
+        Please confirm whether this need can already be covered by an existing BI dashboard or portal before proposing a standalone web application.
+
+  - type: input
+    id: app-name
+    attributes:
+      label: Proposed App / Module Name & Business Unit (Nama Aplikasi / Modul & Unit Bisnis)
+      description: Proposed name and owning business unit or team.
+      placeholder: e.g. service-tracker (Automotive)
+    validations:
+      required: true
+
+  - type: textarea
+    id: business-justification
+    attributes:
+      label: Business Justification & Target Users (Justifikasi Bisnis & Pengguna Target)
+      description: What problem does this solve, who are the users, and what is the expected usage scale?
+      placeholder: Describe business impact, target users, and expected traffic/volume...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: existing-solution-check
+    attributes:
+      label: Existing BI / Portal Check (Pengecekan BI / Portal yang Ada)
+      description: Can this need be served by an existing BI dashboard or portal instead of a new repository?
+      options:
+        - Cannot be served by an existing BI dashboard or portal (explained below)
+        - Can be a report in an existing BI tool (no new repo needed)
+        - Can be a module inside an existing portal (no new repo needed)
+    validations:
+      required: true
+
+  - type: textarea
+    id: consolidation-notes
+    attributes:
+      label: Why Existing BI or Portal Options Are Insufficient (Alasan Opsi BI / Portal Belum Mencukupi)
+      description: Explain why a standalone web application is required (e.g., interactive workflows, dedicated auth, custom integration).
+    validations:
+      required: true
+
+  - type: dropdown
+    id: database-plan
+    attributes:
+      label: Planned Data Storage (Rencana Penyimpanan Data)
+      description: Select the simplest data storage approach suitable for the workload.
+      options:
+        - Lightweight embedded database (e.g. SQLite)
+        - Relational database (e.g. PostgreSQL)
+        - Existing enterprise database / API integration
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: readiness-checklist
+    attributes:
+      label: Standard Stack & CI Readiness (Kesiapan Standar Teknologi & CI)
+      description: Confirm engineering readiness before creating a repository.
+      options:
+        - label: "Uses TypeScript with a standard SSR/web framework and clean server/client boundaries."
+          required: true
+        - label: "Uses `pnpm` as the package manager (no `package-lock.json` or `npm`)."
+          required: true
+        - label: "Enforces Biome lint (0 errors), typecheck, automated tests, production build, and container build checks in CI."
+          required: true
+        - label: "Includes containerization (`Dockerfile`) and an HTTP healthcheck endpoint."
+          required: true

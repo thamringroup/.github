@@ -2,7 +2,13 @@
 
 **🌐 Language / Bahasa:** [English](README.md) | [Bahasa Indonesia](README.id.md)
 
-> **📢 Important Notice:** Moving forward, all development activities will be conducted on our self-hosted Forgejo instance at [https://forgejo.thamrin.app](https://forgejo.thamrin.app). This GitHub organization will be maintained for archival purposes and external collaboration, but active development, issue tracking, and project management will take place on our Forgejo platform.
+Welcome to the **Thamrin Group** GitHub organization. This `.github` repository hosts our public organization profile, shared pull request and issue templates, contributing guide, and reusable GitHub Actions workflows.
+
+## Organization Defaults
+
+- **Contributing Guide:** [CONTRIBUTING.md](CONTRIBUTING.md) (`pnpm`, Biome, local verification, Git & security hygiene).
+- **Reusable Web CI:** [`.github/workflows/web-ci.yml`](.github/workflows/web-ci.yml) (`pnpm install --frozen-lockfile`, `typecheck`, `lint`, `test`, `build`, optional `docker` build).
+- **PR & Issue Templates:** [`.github/pull_request_template.md`](.github/pull_request_template.md) and [`.github/ISSUE_TEMPLATE/new-web-app.yml`](.github/ISSUE_TEMPLATE/new-web-app.yml).
 
 ## About Thamrin Group
 
@@ -14,8 +20,6 @@ To grow and provide meaning to the community through the strength of our human r
 
 ### Mission
 
-Our mission is defined by four clear goals:
-
 1. **Serve 31.8 million customers** by the year 2027
 2. **Develop successful leaders** within the organization
 3. **Manage administrative processes** to be "simple & excellent"
@@ -23,14 +27,12 @@ Our mission is defined by four clear goals:
 
 ### Industries & Business Focus
 
-Thamrin Group operates in six key industries:
-
-- **Automotive**: Vehicle sales and services
-- **Retail**: Consumer goods and retail operations
-- **Real Estate / Property**: Property development and management
-- **Hospitality (Hotel)**: Hotel and accommodation services
-- **Banking**: Financial services and banking
-- **Food & Beverage**: Restaurant and F&B operations
+- **Automotive:** Vehicle sales and services
+- **Retail:** Consumer goods and retail operations
+- **Real Estate / Property:** Property development and management
+- **Hospitality (Hotel):** Hotel and accommodation services
+- **Banking:** Financial services and banking
+- **Food & Beverage:** Restaurant and F&B operations
 
 ### Core Values (TRUST)
 
@@ -40,22 +42,7 @@ Thamrin Group operates in six key industries:
 - **S**haring (Communication): Open and transparent communication
 - **T**ransformation (Continuous Improvement): Constantly evolving and improving
 
-### Technology & Development
-
-Our development activities utilize [Forgejo](https://forgejo.org/), a self-hosted lightweight software forge, for managing our technology projects and digital initiatives. This platform provides us with:
-
-- Complete control over our development infrastructure
-- Git repository hosting for our projects
-- Issue tracking and project management
-- CI/CD pipelines for efficient deployment
-- Enhanced security and privacy for our operations
-
 ### Contact & Information
 
-For more information about Thamrin Group and our business operations, please visit our corporate website at [https://thamrin.co.id](https://thamrin.co.id).
-
-For development-related inquiries and contributions, please visit our Forgejo instance at [https://forgejo.thamrin.app](https://forgejo.thamrin.app).
-
----
-
-**Note**: This GitHub organization serves as a mirror and external collaboration point. For the most up-to-date projects and active development, please visit our Forgejo instance.
+- Corporate website: [https://thamrin.co.id](https://thamrin.co.id)
+- GitHub organization: [https://github.com/thamringroup](https://github.com/thamringroup)

@@ -1,0 +1,38 @@
+name: Validate Org Defaults
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    name: Validate YAML and Workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate YAML files
+        run: |
+          ruby -ryaml -e '
+            files = Dir.glob(".github/**/*.{yml,yaml}").sort
+            abort("No YAML files found") if files.empty?
+            files.each do |file|
+              YAML.safe_load_file(file, aliases: true)
+              puts "OK: #{file}"
+            end
+          '
+
+      - name: Run actionlint
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash | bash -s 1.7.12 /tmp
+          /tmp/actionlint -color
