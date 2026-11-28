@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Thamrin Group Contributing Guide
+    url: https://github.com/thamringroup/.github/blob/main/CONTRIBUTING.md
+    about: Read our engineering, pnpm, Biome, and CI/CD standards before opening an issue or pull request.
+  - name: Thamrin Group Corporate Website
+    url: https://thamrin.co.id
+    about: Learn more about Thamrin Group and our business units.
